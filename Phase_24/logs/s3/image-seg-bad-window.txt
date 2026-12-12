@@ -1,0 +1,214 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2af0,len:0x2eac
+load:0x403c8700,len:0xcdc
+load:0x403cb700,len:0x4fc0
+entry 0x403c890c
+W (4) boot.esp32s3: eFuse virtual mode is enabled. If Secure boot or Flash encryption is enabled then it does not provide any security. FOR TESTING ONLY!
+I (5) boot: ESP-IDF ac63a927 2nd stage bootloader
+I (5) boot: compile time Dec 12 2026 12:19:38
+W (5) boot: Unicore bootloader
+I (5) boot: chip revision: v0.0
+I (5) boot: efuse block revision: v1.0
+I (5) boot.esp32s3: Boot SPI Speed : 80MHz
+I (5) boot.esp32s3: SPI Mode       : SLOW READ
+I (6) boot.esp32s3: SPI Flash Size : 8MB
+I (6) boot: Enabling RNG early entropy source...
+I (6) boot: Partition Table:
+I (6) boot: ## Label            Usage          Type ST Offset   Length
+I (6) boot:  0 nvs              Unknown data     01 99 00011000 00006000
+I (6) boot:  1 phy_init         RF data          01 01 00017000 00001000
+W (6) efuse: [Virtual] try loading efuses from flash: 0x18000 (offset)
+W (6) efuse: [Virtual] no efuses found in flash
+W (6) efuse: [Virtual] Loading virtual efuse blocks from real efuses
+EFUSE_BLKx:
+0) 00000000 00000000 00000000 00000000 00000000 00000000 
+1) c4000001 0000240a 00000000 00000000 00000000 00000000 
+2) 00000000 00000000 00000000 00000000 00000001 00000000 00000000 00000000 
+3) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+4) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+5) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+6) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+7) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+8) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+9) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+10) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+
+I (8) boot:  2 efuse            efuse            01 05 00018000 00002000
+I (8) boot:  3 factory          factory app      00 00 00020000 00200000
+I (8) boot:  4 random_fill      Unknown data     01 06 00220000 005e0000
+I (8) boot: End of partition table
+I (8) esp_image: segment 0: paddr=00020020 vaddr=3c040020 size=159ach ( 88492) map
+I (15) esp_image: segment 1: paddr=000359d4 vaddr=3fc93700 size=04d80h ( 19840) load
+I (17) esp_image: segment 2: paddr=0003a75c vaddr=40374000 size=058bch ( 22716) load
+I (19) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=315ach (202156) map
+I (33) esp_image: segment 4: paddr=000715d4 vaddr=403798bc size=09dd8h ( 40408) load
+I (37) esp_image: segment 5: paddr=0007b3b4 vaddr=403a0000 size=002d4h (   724) load
+I (37) esp_image: segment 6: paddr=0007b690 vaddr=50000000 size=00020h (    32) load
+I (38) esp_image: segment 7: paddr=0007b6b8 vaddr=00000000 size=04918h ( 18712) 
+I (39) esp_image: Verifying image signature...
+I (39) secure_boot_v2: Secure boot V2 is not enabled yet and eFuse digest keys are not set
+I (40) secure_boot_v2: Verifying with RSA-PSS...
+I (40) secure_boot_v2: Signature verified successfully!
+I (43) boot: Loaded app from partition at offset 0x20000
+I (43) secure_boot_v2: enabling secure boot v2...
+I (43) efuse: Batch mode of writing fields is enabled
+I (43) esp_image: segment 0: paddr=00000020 vaddr=3fce2af0 size=02each ( 11948) 
+I (44) esp_image: segment 1: paddr=00002ed4 vaddr=403c8700 size=00cdch (  3292) 
+I (45) esp_image: segment 2: paddr=00003bb8 vaddr=403cb700 size=04fc0h ( 20416) 
+I (46) esp_image: Verifying image signature...
+I (47) secure_boot_v2: Secure boot V2 is not enabled yet and eFuse digest keys are not set
+I (47) secure_boot_v2: Verifying with RSA-PSS...
+I (48) secure_boot_v2: Signature verified successfully!
+I (48) secure_boot_v2: Secure boot digests absent, generating..
+I (49) secure_boot_v2: Digests successfully calculated, 1 valid signatures (image offset 0x0)
+I (49) secure_boot_v2: 1 signature block(s) found appended to the bootloader.
+I (49) secure_boot_v2: Burning public key hash to eFuse
+I (49) efuse: Writing EFUSE_BLK_KEY0 with purpose 9
+I (57) secure_boot_v2: Digests successfully calculated, 1 valid signatures (image offset 0x20000)
+I (57) secure_boot_v2: 1 signature block(s) found appended to the app.
+I (57) secure_boot_v2: Application key(0) matches with bootloader key(0).
+I (58) secure_boot_v2: Revoking empty key digest slot (1)...
+I (58) secure_boot_v2: Revoking empty key digest slot (2)...
+I (58) secure_boot_v2: blowing secure boot efuse...
+I (58) secure_boot: Enabling Security download mode...
+I (58) secure_boot: Disable hardware & software JTAG...
+I (58) secure_boot: Prevent read disabling of additional efuses...
+W (58) efuse: Burn:
+0) 00800101 000f0000 09c00000 00500000 00000022 00000000 
+4) 3fae46ba b8c35790 d5545081 4594085c 0fdd8040 ddb2b203 655fcc02 3793fc52 
+W (58) efuse: Virtual efuses enabled: Not really burning eFuses
+I (59) efuse: Batch mode. Prepared fields are committed
+I (59) secure_boot_v2: Secure boot permanently enabled
+I (59) boot: Disabling RNG early entropy source...
+I (59) octal_psram: vendor id    : 0x0d (AP)
+I (59) octal_psram: dev id       : 0x01 (generation 2)
+I (59) octal_psram: density      : 0x03 (64 Mbit)
+I (59) octal_psram: good-die     : 0x01 (Pass)
+I (59) octal_psram: Latency      : 0x00 (Variable)
+I (59) octal_psram: VCC          : 0x01 (3V)
+I (59) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (60) octal_psram: BurstType    : 0x00 ( Wrap)
+I (60) octal_psram: BurstLen     : 0x00 (16 Byte)
+I (60) octal_psram: Readlatency  : 0x00 (6 cycles@Variable)
+I (60) octal_psram: DriveStrength: 0x00 (1/1)
+I (60) esp_psram: Found 8MB PSRAM device
+I (60) esp_psram: Speed: 40MHz
+I (60) cpu_start: Unicore app
+I (60) cpu_start: Single core mode
+I (113) esp_psram: SPI SRAM memory test OK
+I (121) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (121) cpu_start: Pro cpu start user code
+I (121) cpu_start: cpu freq: 160000000 Hz
+I (121) app_init: Application information:
+I (121) app_init: Project name:     seedsigner_secure_loader
+I (121) app_init: App version:      1
+I (121) app_init: Compile time:     Dec 12 2026 12:20:51
+I (121) app_init: ELF file SHA256:  ae898f888...
+I (121) app_init: ESP-IDF:          ac63a927
+I (121) efuse_init: Min chip rev:     v0.0
+I (121) efuse_init: Max chip rev:     v0.99 
+I (121) efuse_init: Chip rev:         v0.0
+I (121) heap_init: Initializing. RAM available for dynamic allocation:
+I (121) heap_init: At 3FCC8000 len 00021710 (133 KiB): RAM
+I (121) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (121) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (121) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (121) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (122) spi_flash: detected chip: gd
+I (122) spi_flash: flash io: dio
+W (122) efuse_init: eFuse virtual mode is enabled. If Secure boot or Flash encryption is enabled then it does not provide any security. FOR TESTING ONLY!
+W (122) efuse: [Virtual] try loading efuses from flash: 0x18000 (offset)
+W (122) efuse: [Virtual] Loading virtual efuse blocks from flash
+EFUSE_BLKx:
+0) 00800101 000f0000 09c00000 00500000 00000022 00000000 
+1) c4000001 0000240a 00000000 00000000 00000000 00000000 
+2) 00000000 00000000 00000000 00000000 00000001 00000000 00000000 00000000 
+3) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+4) 3fae46ba b8c35790 d5545081 4594085c 0fdd8040 ddb2b203 655fcc02 3793fc52 
+5) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+6) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+7) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+8) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+9) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+10) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+
+I (123) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (123) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (123) main_task: Started on CPU0
+I (123) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (123) main_task: Calling app_main()
+I (123) SEEDSIGNER_LOADER: SeedSigner Stateless Loader — Target: seedsigner_esp32s3
+I (123) SEEDSIGNER_LOADER: === SD CARD PIN DIAGNOSTIC ===
+I (143) SEEDSIGNER_LOADER: Pin States: MISO(CS=1)=1, MISO(CS=0)=1
+I (143) SEEDSIGNER_LOADER: Sent 80 power-up sync clocks to SD card.
+I (143) SEEDSIGNER_LOADER: Initializing SDSPI host on SPI2 (MOSI=10, MISO=9, SCK=11, CS=12)...
+I (143) SEEDSIGNER_LOADER: Trying SDSPI mount at 4MHz (CS=GPIO 12)...
+I (143) sdspi_transaction: cmd=52, R1 response: command not supported
+I (183) sdspi_transaction: cmd=5, R1 response: command not supported
+I (193) SEEDSIGNER_LOADER: SD card mounted via SDSPI at /sdcard
+I (1213) SEEDSIGNER_LOADER: Unmounting SD card before verification (TOCTOU-safe)...
+I (1213) SEEDSIGNER_LOADER: Loaded 397904 bytes from /sdcard/seedsigner_esp32s3.bin
+I (1213) SEEDSIGNER_LOADER: Specter bootloader section detected
+I (1213) SEEDSIGNER_LOADER: Firmware version: 1
+I (1433) SEEDSIGNER_LOADER: Performing secp256k1 multisig verification...
+I (1473) SEEDSIGNER_LOADER: Signature verification PASSED!
+I (1473) anti_phish: Verifying hash 0 / 6160384 bytes...
+I (1623) anti_phish: Verifying hash 262144 / 6160384 bytes...
+I (1773) anti_phish: Verifying hash 524288 / 6160384 bytes...
+I (1923) anti_phish: Verifying hash 786432 / 6160384 bytes...
+I (2073) anti_phish: Verifying hash 1048576 / 6160384 bytes...
+I (2223) anti_phish: Verifying hash 1310720 / 6160384 bytes...
+I (2373) anti_phish: Verifying hash 1572864 / 6160384 bytes...
+I (2523) anti_phish: Verifying hash 1835008 / 6160384 bytes...
+I (2673) anti_phish: Verifying hash 2097152 / 6160384 bytes...
+I (2823) anti_phish: Verifying hash 2359296 / 6160384 bytes...
+I (2973) anti_phish: Verifying hash 2621440 / 6160384 bytes...
+I (3123) anti_phish: Verifying hash 2883584 / 6160384 bytes...
+I (3273) anti_phish: Verifying hash 3145728 / 6160384 bytes...
+I (3423) anti_phish: Verifying hash 3407872 / 6160384 bytes...
+I (3573) anti_phish: Verifying hash 3670016 / 6160384 bytes...
+I (3723) anti_phish: Verifying hash 3932160 / 6160384 bytes...
+I (3873) anti_phish: Verifying hash 4194304 / 6160384 bytes...
+I (4023) anti_phish: Verifying hash 4456448 / 6160384 bytes...
+I (4173) anti_phish: Verifying hash 4718592 / 6160384 bytes...
+I (4323) anti_phish: Verifying hash 4980736 / 6160384 bytes...
+I (4473) anti_phish: Verifying hash 5242880 / 6160384 bytes...
+I (4623) anti_phish: Verifying hash 5505024 / 6160384 bytes...
+I (4773) anti_phish: Verifying hash 5767168 / 6160384 bytes...
+I (4923) anti_phish: Verifying hash 6029312 / 6160384 bytes...
+I (5003) anti_phish: ================================================
+I (5003) anti_phish:   ANTI-PHISHING PROOF: accident south what tomato
+I (5003) anti_phish: ================================================
+I (5003) SEEDSIGNER_LOADER: Image OK: 8 segments, entry=0x40375750
+I (5003) SEEDSIGNER_LOADER: PSRAM MMU footprint: 262144 bytes
+I (5003) SEEDSIGNER_LOADER: fake_flash: vaddr=0x3c0e0000 paddr=0x00080000
+I (5003) SEEDSIGNER_LOADER: Seg 0: addr=0x40000000 len=88492
+E (5003) SEEDSIGNER_LOADER: Segment 0 load addr 0x40000000 outside recognized S3 memory windows. Halting.
+
+    ╻ ╻ ╻ ╻
+   ┏┻━┻━┻━┻┓    ┏━╸┏━┓┏━┓   ┏━╸┏┳┓╻ ╻
+  ━┫       ┣━   ┣╸ ┗━┓┣━┛╺━╸┣╸ ┃┃┃┃ ┃
+  ━┫ ESP32 ┣━   ┗━╸┗━┛╹     ┗━╸╹ ╹┗━┛
+  ━┫       ┣━
+   ┗┳━┳━┳━┳┛    ESP32 series emulator · v1.1.0
+    ╹ ╹ ╹ ╹     https://github.com/espressif/esp-emulator
+
+[INFO  cli::run] Loaded firmware: 528384 bytes
+[INFO  machine] WiFi SoftAP: WPA2/WPA3 transition enabled (PWE Both) for SSID 'myssid'
+[INFO  cli::run] SD card: /tmp/opencode/final_s3/tamper_qv6db6cg/card_image-seg-bad-window.img (64 MiB)
+[INFO  cli::run] TAP auto-probe failed (TUNSETIFF failed for 'tap0': Operation not permitted (os error 1)); falling back to --net user
+[INFO  host::net_user] user-net: DNS forwarder upstream [127.0.0.53:53], restrict=false
+[INFO  host::net_user] user-net: backend ready (gateway 192.168.4.1, 0 hostfwd rules)
+[INFO  cli::run] Network backend: user-mode (smoltcp NAT, 192.168.4.1 -> host loopback)
+[INFO  cli::run] Loaded ROM ELF: <embedded esp32s3> (949552 bytes)
+[INFO  cli::run] Booting from real ROM reset vector (use --skip-rom to bypass)
+[INFO  machine] ROM ELF: 5227 symbols loaded
+[INFO  machine] ROM ELF loaded, 9 functions patched for interception
+[INFO  machine] PSRAM configured as 8192 KB
+[INFO  machine] CPU reset at ROM entry: PC=0x40000400, SP=0x3FCEB710
+[INFO  cli::run] Starting emulation (chip=esp32s3, batch_size=50000)
+[INFO  cli::run] Exit-on string 'outside recognized S3 memory windows' found in output

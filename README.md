@@ -71,7 +71,7 @@ To resolve this conflict, this project implements a two-layer hybrid architectur
 
 ## Repository Structure & Engineering Phases
 
-The complete R&D progression is thoroughly documented and divided into 23 chronological phases:
+The complete R&D progression is thoroughly documented and divided into 24 chronological phases:
 
 * **[`LiteratureReview.md`](./LiteratureReview.md):** Deep architectural analysis of the Specter-DIY bootloader, ESP-IDF internals, and Kern design.
 
@@ -122,6 +122,8 @@ The complete R&D progression is thoroughly documented and divided into 23 chrono
   Proving the stateless loader is firmware-agnostic by booting two independent Bitcoin hardware wallet stacks from signed SD bundles on physical ESP32-P4 hardware: Odudex's **Kern** (C / ESP-IDF v6.1) and **Specter-DIY** (MicroPython / sandman21vs P4 port).
 * **[Phase 23: Full SeedSigner App Boot & Stateless Signing](./Phase_23/Phase_23_SeedSigner_App_Boot.md)**  
   Executing genuine SeedSigner Bitcoin PSBT transaction signing statelessly from PSRAM through the complete Secure Boot V2 chain: seed ingestion, BIP-39 mnemonic parsing, key derivation, and multi-input PSBT signing with UR export. Proven end-to-end on physical ESP32-P4 rev 1.3 silicon, ESP32-P4 `esp-emu`, and ESP32-S3 `esp-emu`.
+* **[Phase 24: Security Campaign — Adversarial Bundle Matrix](./Phase_24/Phase_24_Security_Campaign.md)**  
+  Hardware-free adversarial replay of the SD-bundle attack surface through the real emulated SD path on ESP32-S3 and ESP32-P4 (esp-emu): a 58-case tamper matrix covering storage limits and card shapes, header/attribute/name validation, platform/downgrade policy, signature structure and crypto, the post-verification ESP-image parser, and the anti-phishing digest — 58/58 fail-closed on both targets, plus one sub-header OOB read found and fixed (HN-1).
 
 ---
 
