@@ -1,26 +1,37 @@
 # Phase 23 - Verification & Execution Tools
 
-This directory contains host-side test harnesses, fixture generators, orchestrator scripts, and consensus verification tools supporting Phase 23.
+Host-side fixture checks, the emulator run, and Bitcoin consensus verification for Phase 23 Slice A.
 
 ## Tools Summary
 
 | Script | Purpose |
 |---|---|
-| `verify_signed_psbt.py` | Extracts animated `ur:crypto-psbt` frames from UART log streams, reassembles the signed PSBT, and verifies all 3 ECDSA signatures against BIP-143 sighashes and `testqrs.com` ground truth. |
-| `host_roundtrip.py` | Host simulation executing the complete SeedQR decode -> Seed derivation -> PSBT parse -> multi-input sign -> animated UR2 fountain frame generation sequence without hardware. |
-| `run_p4_stateless_sign.sh` | Automated end-to-end orchestrator that builds, signs, boots the ESP32-P4 image in `esp-emu`, captures the execution log, and runs `verify_signed_psbt.py`. |
-| `gen_fixture.py` | Generates embedded fixtures (`psbt.txt`, `seedqr.txt`, `expected.json`, `_headless_fixtures.py`) from official `testqrs.com` test vectors. |
-| `headless_signer.py` | Host Python implementation of the headless signing state machine mirroring firmware execution. |
+| `gen_fixture.py` | Validates `psbt.txt`/`seedqr.txt`/`expected.json` against each other and regenerates the frozen `_headless_fixtures.py`. `--check` writes nothing and fails if the frozen copy is stale. |
+| `verify_signed_psbt.py` | Extracts animated `ur:crypto-psbt` frames from a UART log, reassembles the signed PSBT, and verifies the complete unsigned transaction, fee, BIP-143 sighashes, and that each signature came from the expected test-vector pubkey. |
+| `host_roundtrip.py` | Host-only gate: decodes the numeric SeedQR, signs the fixture PSBT with that seed, emits the same `[P23] QR` lines the firmware emits, and proves the verifier accepts them. |
+| `run_stateless_sign.sh` | Reproduces the emulator run for either target: builds the loader via its CI, signs the prebuilt payload, boots with an emulated SD card, and verifies the UART log. Usage: `run_stateless_sign.sh s3\|p4`. |
 
-## Usage Examples
+## Usage
 
-Run host consensus verification against execution logs:
+Run from the repository root:
+
 ```sh
-python3 tools/verify_signed_psbt.py logs/p4_hw_stateless_sign.txt
+python3 Phase_23/tools/gen_fixture.py --check
+python3 Phase_23/tools/host_roundtrip.py
+python3 Phase_23/tools/verify_signed_psbt.py Phase_23/build/host_roundtrip/frames.log
 ```
 
-Run host roundtrip test:
+Reproduce an end-to-end emulator run (payload must already be built; see the phase write-up):
+
 ```sh
-python3 tools/host_roundtrip.py
-python3 tools/verify_signed_psbt.py build/host_roundtrip/frames.log
+./Phase_23/tools/run_stateless_sign.sh p4
+./Phase_23/tools/run_stateless_sign.sh s3
+```
+
+The committed `Phase_23/logs/*.txt` files are historical evidence. A rerun writes to `Phase_23/build/` and never overwrites them. The runner needs the same `esp-emu` the loader CI pins (v1.1.0, the first release with `--sd`). The current loader path performs the full anti-phishing flash fill in emulation, so a P4 run takes minutes to tens of minutes of wall time.
+
+## Host self-test
+
+```sh
+pytest Phase_23/tests
 ```

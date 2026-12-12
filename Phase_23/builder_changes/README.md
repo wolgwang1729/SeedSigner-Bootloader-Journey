@@ -1,33 +1,36 @@
-# Phase 23 - SeedSigner MicroPython Builder Changes (Slice A)
+# Phase 23 - SeedSigner MicroPython Builder Changes (ESP32-P4 Slice A)
 
-This directory contains the patches, frozen files, and applicator script to enable headless PSBT signing on the ESP32-P4 under stateless PSRAM execution.
+Patches and an applicator for the ESP32-P4 headless PSBT signing run.
 
 ## Overview
 
-In Phase 23 Slice A, we verify the genuine SeedSigner Python application stack (SeedQR decode -> Seed derivation -> PSBT ingestion -> PSBT parsing -> PSBT signing -> UR2 crypto-psbt encoding) without physical display or camera hardware.
+Slice A exercises the genuine SeedSigner signing stack (SeedQR decode -> Seed derivation -> PSBT ingestion -> PSBT parsing -> PSBT signing -> UR2 crypto-psbt encoding) without a display or camera.
 
-Because stdin/UART RX is claimed by the headless virtual framebuffer driver in Phase 18 builds, the headless signing test cannot be driven via interactive serial typing. Instead, we hook into the early startup flow in `stateless_main_src` to execute the signing pipeline automatically, emit the signed UR frames over UART, and verify them on the host.
+The headless virtual framebuffer from Phase 18 owns UART RX, so the test cannot be driven by typing into the REPL. The P4 hook runs the signer from `stateless_main_src` before `Controller.start()`, emits the UR frames over UART, and returns control to the normal app startup.
+
+The canonical runner and fixtures live in [`../fixtures/`](../fixtures/): `_headless_signer.py` and `_headless_fixtures.py`. The applicator stages those two files into the builder's `frozen_app/`; there are no per-target copies to drift.
 
 ## Components
 
-1. **`files/frozen_app/`**:
-   - `_headless_fixtures.py`: Pre-baked single-input PSBT and 12-word SeedQR fixtures.
-   - `_headless_signer.py`: Execution pipeline running `DecodeQR`, `Seed`, `PSBTParser`, `psbt.sign_with`, and `UREncoder`.
-2. **`patches/0001-manifest-headless-signer.patch`**:
-   - Updates `deps/micropython/mods/new_files/ports/esp32/boards/WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_43/manifest.py` to freeze `_headless_fixtures.py` and `_headless_signer.py` into the firmware.
-3. **`patches/0002-stateless-main-headless-signer.patch`**:
-   - Updates `deps/micropython/upstream/ports/esp32/main.c` around `stateless_main_src`: replaces the memory probe loop with `import _headless_signer; _headless_signer.run()`.
-4. **`apply_changes.sh`**:
-   - Usage: `./apply_changes.sh [target_dir]` to apply.
-   - Usage: `./apply_changes.sh --revert [target_dir]` to revert all changes.
+1. **`patches/0001-manifest-headless-signer.patch`** — adds `_headless_fixtures.py` and `_headless_signer.py` to the P4 board manifest.
+2. **`patches/0002-stateless-main-headless-signer.patch`** — replaces the old memory-probe block in `main.c` with an import of `_headless_signer`. The `try` only guards the import; exceptions from `run()` are not swallowed.
+3. **`apply_changes.sh`** — `./apply_changes.sh [target_dir]` to apply, `./apply_changes.sh --revert [target_dir]` to revert. Default target: `~/Desktop/seedsigner-micropython-builder-upstream`.
 
 ## Verification
 
-After applying changes and building the firmware, boot the image in `esp-emu` or on physical silicon. The pipeline prints:
+Build the payload, then run:
+
+```sh
+./Phase_23/tools/run_stateless_sign.sh p4
 ```
+
+Expected signer output:
+
+```text
 [P23] === Phase 23-A Headless PSBT Signing Starting ===
 ...
 [P23] QR 0 ur:crypto-psbt/...
 [P23] SUCCESS: full stateless signing flow finished in ... ms
 ```
-The output is verified by `Phase_23/tools/verify_signed_psbt.py`.
+
+`verify_signed_psbt.py` then checks the frames against the committed test vector.

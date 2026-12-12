@@ -11,6 +11,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SOB_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+PHASE_FIXTURES="$SOB_ROOT/Phase_23/fixtures"
 REVERT=0
 
 if [ "${1:-}" = "--revert" ]; then
@@ -69,9 +71,15 @@ if [ $REVERT -eq 1 ]; then
     exit 0
 fi
 
-echo "--> 1. Staging headless fixture and runner into frozen_app/..."
+echo "--> 1. Staging canonical headless runner and fixtures into frozen_app/..."
 mkdir -p "$TARGET_DIR/frozen_app"
-cp -v "$SCRIPT_DIR/files/frozen_app/"* "$TARGET_DIR/frozen_app/"
+for f in _headless_fixtures.py _headless_signer.py; do
+    if [ ! -f "$PHASE_FIXTURES/$f" ]; then
+        echo "ERROR: canonical overlay file missing: $PHASE_FIXTURES/$f" >&2
+        exit 1
+    fi
+    cp -v "$PHASE_FIXTURES/$f" "$TARGET_DIR/frozen_app/"
+done
 
 echo "--> 2. Applying manifest.py patch in builder root..."
 if (cd "$TARGET_DIR" && git apply --check "$SCRIPT_DIR/patches/0001-manifest-headless-signer.patch" 2>/dev/null); then

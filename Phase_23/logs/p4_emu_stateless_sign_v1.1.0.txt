@@ -1,0 +1,504 @@
+
+    ╻ ╻ ╻ ╻
+   ┏┻━┻━┻━┻┓    ┏━╸┏━┓┏━┓   ┏━╸┏┳┓╻ ╻
+  ━┫       ┣━   ┣╸ ┗━┓┣━┛╺━╸┣╸ ┃┃┃┃ ┃
+  ━┫ ESP32 ┣━   ┗━╸┗━┛╹     ┗━╸╹ ╹┗━┛
+  ━┫       ┣━
+   ┗┳━┳━┳━┳┛    ESP32 series emulator · v1.1.0
+    ╹ ╹ ╹ ╹     https://github.com/espressif/esp-emulator
+
+[INFO  cli::run] Loaded firmware: 593920 bytes
+[INFO  machine] WiFi SoftAP: WPA2/WPA3 transition enabled (PWE Both) for SSID 'myssid'
+[INFO  cli::run] SD card: /tmp/opencode/emu_ci_p23/card_p4.img (64 MiB)
+[INFO  cli::run] TAP auto-probe failed (TUNSETIFF failed for 'tap0': Operation not permitted (os error 1)); falling back to --net user
+[INFO  host::net_user] user-net: DNS forwarder upstream [127.0.0.53:53], restrict=false
+[INFO  host::net_user] user-net: backend ready (gateway 192.168.4.1, 0 hostfwd rules)
+[INFO  cli::run] Network backend: user-mode (smoltcp NAT, 192.168.4.1 -> host loopback)
+[INFO  cli::run] Loaded ROM ELF: /home/wolgwang/.espressif/tools/esp-rom-elfs/20241011/esp32p4_rev0_rom.elf (243316 bytes)
+[INFO  cli::run] Booting from real ROM reset vector (use --skip-rom to bypass)
+[INFO  machine] ROM ELF: 2083 symbols loaded
+[INFO  machine] ROM ELF loaded, 14 functions patched for interception
+[INFO  cli::run] Loaded eFuse file: 336 bytes
+[INFO  machine] PSRAM configured as 32768 KB
+[INFO  machine] CPU reset at ROM entry: PC=0x4FC00000, SP=0x4FF3CFC0
+[INFO  cli::run] Starting emulation (chip=esp32p4, batch_size=50000)
+ESP-ROM:esp32p4-20230811
+Build:Aug 11 2023
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:2
+load:0x4ff33fb0,len:0x3004
+load:0x4ff29ed0,len:0xe84
+load:0x4ff2cbd0,len:0x5c90
+entry 0x4ff29eda
+W (7) boot.esp32p4: eFuse virtual mode is enabled. If Secure boot or Flash encryption is enabled then it does not provide any security. FOR TESTING ONLY!
+I (8) boot: ESP-IDF ac63a927 2nd stage bootloader
+I (8) boot: compile time Dec 11 2026 23:14:00
+W (8) boot: Unicore bootloader
+I (8) boot: chip revision: v1.3
+I (8) boot: efuse block revision: v0.0
+I (8) boot.esp32p4: SPI Speed      : 40MHz
+I (8) boot.esp32p4: SPI Mode       : DIO
+I (8) boot.esp32p4: SPI Flash Size : 8MB
+I (8) boot: Enabling RNG early entropy source...
+I (8) boot: Partition Table:
+I (8) boot: ## Label            Usage          Type ST Offset   Length
+I (8) boot:  0              nvs     Unknown data 01 99 00021000 00006000
+I (8) boot:  1         phy_init          RF data 01 01 00027000 00001000
+W (8) efuse: [Virtual] try loading efuses from flash: 0x28000 (offset)
+W (9) efuse: [Virtual] no efuses found in flash
+W (9) efuse: [Virtual] Loading virtual efuse blocks from real efuses
+EFUSE_BLKx:
+0) 00000000 00000000 00000000 00000000 00000000 00000000 
+1) c4000001 0000240a 00000013 00000000 00000000 00000000 
+2) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+3) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+4) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+5) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+6) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+7) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+8) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+9) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+10) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+
+I (9) boot:  2            efuse            efuse 01 05 00028000 00002000
+I (9) boot:  3          factory      factory app 00 00 00030000 00200000
+I (9) boot:  4      random_fill     Unknown data 01 06 00230000 005d0000
+I (9) boot: End of partition table
+I (9) esp_image: segment 0: paddr=00030020 vaddr=40040020 size=156bch ( 87740) map
+I (15) esp_image: segment 1: paddr=000456e4 vaddr=30100000 size=00070h (   112) load
+I (15) esp_image: segment 2: paddr=0004575c vaddr=4ff40000 size=0a8bch ( 43196) load
+I (19) esp_image: segment 3: paddr=00050020 vaddr=40000020 size=34770h (214896) map
+I (33) esp_image: segment 4: paddr=00084798 vaddr=4ff4a8bc size=03938h ( 14648) load
+I (34) esp_image: segment 5: paddr=000880d8 vaddr=4ff4e200 size=04ff8h ( 20472) load
+I (36) esp_image: segment 6: paddr=0008d0d8 vaddr=50108018 size=00754h (  1876) load
+I (37) esp_image: segment 7: paddr=0008d834 vaddr=00000000 size=0279ch ( 10140) 
+I (37) esp_image: Verifying image signature...
+I (38) secure_boot_v2: Secure boot V2 is not enabled yet and eFuse digest keys are not set
+I (38) secure_boot_v2: Verifying with RSA-PSS...
+I (38) secure_boot_v2: Signature verified successfully!
+I (41) boot: Loaded app from partition at offset 0x30000
+I (41) secure_boot_v2: enabling secure boot v2...
+I (41) efuse: Batch mode of writing fields is enabled
+I (41) esp_image: segment 0: paddr=00002020 vaddr=4ff33fb0 size=03004h ( 12292) 
+I (42) esp_image: segment 1: paddr=0000502c vaddr=4ff29ed0 size=00e84h (  3716) 
+I (43) esp_image: segment 2: paddr=00005eb8 vaddr=4ff2cbd0 size=05c90h ( 23696) 
+I (45) esp_image: Verifying image signature...
+I (45) secure_boot_v2: Secure boot V2 is not enabled yet and eFuse digest keys are not set
+I (45) secure_boot_v2: Verifying with RSA-PSS...
+I (46) secure_boot_v2: Signature verified successfully!
+I (46) secure_boot_v2: Secure boot digests absent, generating..
+I (47) secure_boot_v2: Digests successfully calculated, 1 valid signatures (image offset 0x2000)
+I (48) secure_boot_v2: 1 signature block(s) found appended to the bootloader.
+I (48) secure_boot_v2: Burning public key hash to eFuse
+I (48) efuse: Writing EFUSE_BLK_KEY0 with purpose 9
+I (59) secure_boot_v2: Digests successfully calculated, 1 valid signatures (image offset 0x30000)
+I (59) secure_boot_v2: 1 signature block(s) found appended to the app.
+I (59) secure_boot_v2: Application key(0) matches with bootloader key(0).
+I (59) secure_boot_v2: Revoking empty key digest slot (1)...
+I (59) secure_boot_v2: Revoking empty key digest slot (2)...
+I (59) secure_boot_v2: blowing secure boot efuse...
+I (59) secure_boot: Enabling Security download mode...
+I (59) secure_boot: Disable hardware & software JTAG...
+I (59) secure_boot: Prevent read disabling of additional efuses...
+W (59) efuse: Burn:
+0) 00800101 000f0200 09c00000 00100000 00000022 00000000 
+4) 3fae46ba b8c35790 d5545081 4594085c 0fdd8040 ddb2b203 655fcc02 3793fc52 
+W (59) efuse: Virtual efuses enabled: Not really burning eFuses
+I (59) efuse: Batch mode. Prepared fields are committed
+I (59) secure_boot_v2: Secure boot permanently enabled
+I (59) boot: Disabling RNG early entropy source...
+I (61) hex_psram: vendor id    : 0x0d (AP)
+I (61) hex_psram: Latency      : 0x01 (Fixed)
+I (61) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+I (61) hex_psram: dev id       : 0x01 (generation 2)
+I (61) hex_psram: density      : 0x07 (256 Mbit)
+I (61) hex_psram: good-die     : 0x06 (Pass)
+I (61) hex_psram: SRF          : 0x00 (Slow Refresh)
+I (61) hex_psram: BurstType    : 0x00 ( Wrap)
+I (61) hex_psram: BurstLen     : 0x03 (2048 Byte)
+I (61) hex_psram: BitMode      : 0x01 (X16 Mode)
+I (61) hex_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (61) hex_psram: DriveStrength: 0x00 (1/1)
+I (61) MSPI Timing: Enter psram timing tuning
+I (147) esp_psram: Found 32MB PSRAM device
+I (147) esp_psram: Speed: 80MHz
+I (147) hex_psram: psram CS IO is dedicated
+I (147) cpu_start: Unicore app
+I (147) cpu_start: Single core mode
+I (322) esp_psram: SPI SRAM memory test OK
+I (297) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (297) cpu_start: Pro cpu start user code
+I (297) cpu_start: cpu freq: 360000000 Hz
+I (297) app_init: Application information:
+I (297) app_init: Project name:     seedsigner_secure_loader
+I (297) app_init: App version:      1
+I (297) app_init: Compile time:     Dec 11 2026 23:15:51
+I (297) app_init: ELF file SHA256:  dbdff95e4...
+I (297) app_init: ESP-IDF:          ac63a927
+I (297) efuse_init: Min chip rev:     v0.0
+I (297) efuse_init: Max chip rev:     v1.99 
+I (297) efuse_init: Chip rev:         v1.3
+I (297) heap_init: Initializing. RAM available for dynamic allocation:
+I (297) heap_init: At 4FF00000 len 0003AFC0 (235 KiB): RETENT_RAM
+I (297) heap_init: At 4FF3AFC0 len 00004BE4 (18 KiB): RAM
+I (297) heap_init: At 4FF9D800 len 00002800 (10 KiB): RAM
+I (297) heap_init: At 5010876C len 00007894 (30 KiB): RTCRAM
+I (297) heap_init: At 30100070 len 00001F90 (7 KiB): SPM
+I (297) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+I (297) spi_flash: detected chip: gd
+I (297) spi_flash: flash io: dio
+W (297) efuse_init: eFuse virtual mode is enabled. If Secure boot or Flash encryption is enabled then it does not provide any security. FOR TESTING ONLY!
+W (297) efuse: [Virtual] try loading efuses from flash: 0x28000 (offset)
+W (297) efuse: [Virtual] Loading virtual efuse blocks from flash
+EFUSE_BLKx:
+0) 00800101 000f0200 09c00000 00100000 00000022 00000000 
+1) c4000001 0000240a 00000013 00000000 00000000 00000000 
+2) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+3) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+4) 3fae46ba b8c35790 d5545081 4594085c 0fdd8040 ddb2b203 655fcc02 3793fc52 
+5) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+6) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+7) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+8) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+9) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+10) 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+
+I (297) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (297) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (298) main_task: Started on CPU0
+I (298) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (298) main_task: Calling app_main()
+I (298) SEEDSIGNER_LOADER: SeedSigner Stateless Loader — Target: seedsigner_esp32p4
+W (298) ldo: The voltage value 0 is out of the recommended range [500, 2700]
+I (318) SEEDSIGNER_LOADER: SD card mounted at /sdcard
+I (608) SEEDSIGNER_LOADER: Unmounting SD card before verification (TOCTOU-safe)...
+I (608) SEEDSIGNER_LOADER: Loaded 4526112 bytes from /sdcard/seedsigner_esp32p4.bin
+I (608) SEEDSIGNER_LOADER: Specter bootloader section detected
+I (608) SEEDSIGNER_LOADER: Firmware version: 1
+I (1708) SEEDSIGNER_LOADER: Performing secp256k1 multisig verification...
+I (1728) SEEDSIGNER_LOADER: Signature verification PASSED!
+I (1728) anti_phish: Erasing 6094848 bytes at 0x00230000...
+I (1738) anti_phish: Filling with TRNG random data...
+I (1738) anti_phish: Filled 0 / 6094848 bytes...
+I (4548) anti_phish: Filled 262144 / 6094848 bytes...
+I (7358) anti_phish: Filled 524288 / 6094848 bytes...
+I (10168) anti_phish: Filled 786432 / 6094848 bytes...
+I (12978) anti_phish: Filled 1048576 / 6094848 bytes...
+I (15788) anti_phish: Filled 1310720 / 6094848 bytes...
+I (18598) anti_phish: Filled 1572864 / 6094848 bytes...
+I (21408) anti_phish: Filled 1835008 / 6094848 bytes...
+I (24218) anti_phish: Filled 2097152 / 6094848 bytes...
+I (27028) anti_phish: Filled 2359296 / 6094848 bytes...
+I (29838) anti_phish: Filled 2621440 / 6094848 bytes...
+I (32648) anti_phish: Filled 2883584 / 6094848 bytes...
+I (35458) anti_phish: Filled 3145728 / 6094848 bytes...
+I (38268) anti_phish: Filled 3407872 / 6094848 bytes...
+I (41078) anti_phish: Filled 3670016 / 6094848 bytes...
+I (43888) anti_phish: Filled 3932160 / 6094848 bytes...
+I (46698) anti_phish: Filled 4194304 / 6094848 bytes...
+I (49508) anti_phish: Filled 4456448 / 6094848 bytes...
+I (52318) anti_phish: Filled 4718592 / 6094848 bytes...
+I (55128) anti_phish: Filled 4980736 / 6094848 bytes...
+I (57938) anti_phish: Filled 5242880 / 6094848 bytes...
+I (60748) anti_phish: Filled 5505024 / 6094848 bytes...
+I (63558) anti_phish: Filled 5767168 / 6094848 bytes...
+I (66368) anti_phish: Filled 6029312 / 6094848 bytes...
+I (67078) anti_phish: Hashing 0 / 6094848 bytes...
+I (67148) anti_phish: Hashing 262144 / 6094848 bytes...
+I (67218) anti_phish: Hashing 524288 / 6094848 bytes...
+I (67288) anti_phish: Hashing 786432 / 6094848 bytes...
+I (67358) anti_phish: Hashing 1048576 / 6094848 bytes...
+I (67428) anti_phish: Hashing 1310720 / 6094848 bytes...
+I (67498) anti_phish: Hashing 1572864 / 6094848 bytes...
+I (67568) anti_phish: Hashing 1835008 / 6094848 bytes...
+I (67638) anti_phish: Hashing 2097152 / 6094848 bytes...
+I (67708) anti_phish: Hashing 2359296 / 6094848 bytes...
+I (67778) anti_phish: Hashing 2621440 / 6094848 bytes...
+I (67848) anti_phish: Hashing 2883584 / 6094848 bytes...
+I (67918) anti_phish: Hashing 3145728 / 6094848 bytes...
+I (67988) anti_phish: Hashing 3407872 / 6094848 bytes...
+I (68058) anti_phish: Hashing 3670016 / 6094848 bytes...
+I (68128) anti_phish: Hashing 3932160 / 6094848 bytes...
+I (68198) anti_phish: Hashing 4194304 / 6094848 bytes...
+I (68268) anti_phish: Hashing 4456448 / 6094848 bytes...
+I (68338) anti_phish: Hashing 4718592 / 6094848 bytes...
+I (68408) anti_phish: Hashing 4980736 / 6094848 bytes...
+I (68478) anti_phish: Hashing 5242880 / 6094848 bytes...
+I (68548) anti_phish: Hashing 5505024 / 6094848 bytes...
+I (68618) anti_phish: Hashing 5767168 / 6094848 bytes...
+I (68688) anti_phish: Hashing 6029312 / 6094848 bytes...
+I (68718) anti_phish: Flash fill provisioned. Hash stored.
+I (68718) anti_phish: Verifying hash 0 / 6094848 bytes...
+I (68788) anti_phish: Verifying hash 262144 / 6094848 bytes...
+I (68858) anti_phish: Verifying hash 524288 / 6094848 bytes...
+I (68928) anti_phish: Verifying hash 786432 / 6094848 bytes...
+I (68998) anti_phish: Verifying hash 1048576 / 6094848 bytes...
+I (69068) anti_phish: Verifying hash 1310720 / 6094848 bytes...
+I (69138) anti_phish: Verifying hash 1572864 / 6094848 bytes...
+I (69208) anti_phish: Verifying hash 1835008 / 6094848 bytes...
+I (69278) anti_phish: Verifying hash 2097152 / 6094848 bytes...
+I (69348) anti_phish: Verifying hash 2359296 / 6094848 bytes...
+I (69418) anti_phish: Verifying hash 2621440 / 6094848 bytes...
+I (69488) anti_phish: Verifying hash 2883584 / 6094848 bytes...
+I (69558) anti_phish: Verifying hash 3145728 / 6094848 bytes...
+I (69628) anti_phish: Verifying hash 3407872 / 6094848 bytes...
+I (69698) anti_phish: Verifying hash 3670016 / 6094848 bytes...
+I (69768) anti_phish: Verifying hash 3932160 / 6094848 bytes...
+I (69838) anti_phish: Verifying hash 4194304 / 6094848 bytes...
+I (69908) anti_phish: Verifying hash 4456448 / 6094848 bytes...
+I (69978) anti_phish: Verifying hash 4718592 / 6094848 bytes...
+I (70048) anti_phish: Verifying hash 4980736 / 6094848 bytes...
+I (70118) anti_phish: Verifying hash 5242880 / 6094848 bytes...
+I (70188) anti_phish: Verifying hash 5505024 / 6094848 bytes...
+I (70258) anti_phish: Verifying hash 5767168 / 6094848 bytes...
+I (70328) anti_phish: Verifying hash 6029312 / 6094848 bytes...
+I (70348) anti_phish: ================================================
+I (70348) anti_phish:   ANTI-PHISHING PROOF: service top educate board
+I (70348) anti_phish: ================================================
+I (70348) SEEDSIGNER_LOADER: Image OK: 7 segments, entry=0x4FF03F8E
+I (70348) SEEDSIGNER_LOADER: PSRAM MMU footprint: 4521984 bytes
+I (70358) SEEDSIGNER_LOADER: fake_flash: vaddr=0x48470000 paddr=0x00470000
+I (70358) SEEDSIGNER_LOADER: Seg 0: addr=0x48270020 len=1903884
+I (70358) SEEDSIGNER_LOADER:   -> fake_flash+0x270020
+I (70358) SEEDSIGNER_LOADER: Seg 1: addr=0x30100000 len=892
+I (70358) SEEDSIGNER_LOADER:   -> direct copy to 0x30100000
+I (70358) SEEDSIGNER_LOADER: Seg 2: addr=0x4FF00000 len=61280
+I (70358) SEEDSIGNER_LOADER:   -> direct copy to 0x4FF00000
+I (70358) SEEDSIGNER_LOADER: Seg 3: addr=0x48000020 len=2506592
+I (70358) SEEDSIGNER_LOADER:   -> fake_flash+0x20
+I (70358) SEEDSIGNER_LOADER: Seg 4: addr=0x4FF0EF60 len=36412
+I (70358) SEEDSIGNER_LOADER:   -> direct copy to 0x4FF0EF60
+I (70358) SEEDSIGNER_LOADER: Seg 5: addr=0x4FF17E00 len=16308
+I (70358) SEEDSIGNER_LOADER:   -> direct copy to 0x4FF17E00
+I (70358) SEEDSIGNER_LOADER: Seg 6: addr=0x50108888 len=32
+I (70358) SEEDSIGNER_LOADER:   -> direct copy to 0x50108888
+I (70358) SEEDSIGNER_LOADER: Ready to boot payload at entry 0x4FF03F8E (5 direct copies, 2 MMU mappings)
+JMP[1] entered
+JMP[2] WDT and SysTick disabled
+JMP[3] interrupts off, starting cache eviction
+JMP[4] D-cache evicted
+JMP[5] copies done, entry bytes: 0xA0736299
+JMP[6] MMU map: vaddr=0x48270000 paddr=0x006E0000 pages=0x0000001E
+  entry=0x00000027 val=0x00000C6E OK
+  entry=0x00000028 val=0x00000C6F OK
+  entry=0x00000029 val=0x00000C70 OK
+  entry=0x0000002A val=0x00000C71 OK
+  entry=0x0000002B val=0x00000C72 OK
+  entry=0x0000002C val=0x00000C73 OK
+  entry=0x0000002D val=0x00000C74 OK
+  entry=0x0000002E val=0x00000C75 OK
+  entry=0x0000002F val=0x00000C76 OK
+  entry=0x00000030 val=0x00000C77 OK
+  entry=0x00000031 val=0x00000C78 OK
+  entry=0x00000032 val=0x00000C79 OK
+  entry=0x00000033 val=0x00000C7A OK
+  entry=0x00000034 val=0x00000C7B OK
+  entry=0x00000035 val=0x00000C7C OK
+  entry=0x00000036 val=0x00000C7D OK
+  entry=0x00000037 val=0x00000C7E OK
+  entry=0x00000038 val=0x00000C7F OK
+  entry=0x00000039 val=0x00000C80 OK
+  entry=0x0000003A val=0x00000C81 OK
+  entry=0x0000003B val=0x00000C82 OK
+  entry=0x0000003C val=0x00000C83 OK
+  entry=0x0000003D val=0x00000C84 OK
+  entry=0x0000003E val=0x00000C85 OK
+  entry=0x0000003F val=0x00000C86 OK
+  entry=0x00000040 val=0x00000C87 OK
+  entry=0x00000041 val=0x00000C88 OK
+  entry=0x00000042 val=0x00000C89 OK
+  entry=0x00000043 val=0x00000C8A OK
+  entry=0x00000044 val=0x00000C8B OK
+JMP[6] MMU map: vaddr=0x48000000 paddr=0x00470000 pages=0x00000027
+  entry=0x00000000 val=0x00000C47 OK
+  entry=0x00000001 val=0x00000C48 OK
+  entry=0x00000002 val=0x00000C49 OK
+  entry=0x00000003 val=0x00000C4A OK
+  entry=0x00000004 val=0x00000C4B OK
+  entry=0x00000005 val=0x00000C4C OK
+  entry=0x00000006 val=0x00000C4D OK
+  entry=0x00000007 val=0x00000C4E OK
+  entry=0x00000008 val=0x00000C4F OK
+  entry=0x00000009 val=0x00000C50 OK
+  entry=0x0000000A val=0x00000C51 OK
+  entry=0x0000000B val=0x00000C52 OK
+  entry=0x0000000C val=0x00000C53 OK
+  entry=0x0000000D val=0x00000C54 OK
+  entry=0x0000000E val=0x00000C55 OK
+  entry=0x0000000F val=0x00000C56 OK
+  entry=0x00000010 val=0x00000C57 OK
+  entry=0x00000011 val=0x00000C58 OK
+  entry=0x00000012 val=0x00000C59 OK
+  entry=0x00000013 val=0x00000C5A OK
+  entry=0x00000014 val=0x00000C5B OK
+  entry=0x00000015 val=0x00000C5C OK
+  entry=0x00000016 val=0x00000C5D OK
+  entry=0x00000017 val=0x00000C5E OK
+  entry=0x00000018 val=0x00000C5F OK
+  entry=0x00000019 val=0x00000C60 OK
+  entry=0x0000001A val=0x00000C61 OK
+  entry=0x0000001B val=0x00000C62 OK
+  entry=0x0000001C val=0x00000C63 OK
+  entry=0x0000001D val=0x00000C64 OK
+  entry=0x0000001E val=0x00000C65 OK
+  entry=0x0000001F val=0x00000C66 OK
+  entry=0x00000020 val=0x00000C67 OK
+  entry=0x00000021 val=0x00000C68 OK
+  entry=0x00000022 val=0x00000C69 OK
+  entry=0x00000023 val=0x00000C6A OK
+  entry=0x00000024 val=0x00000C6B OK
+  entry=0x00000025 val=0x00000C6C OK
+  entry=0x00000026 val=0x00000C6D OK
+JMP[7] JUMP!
+
+=== __wrap_call_start_cpu0 ENTERED ===
+BSS cleared.
+Calling clocks init...
+Clocks initialized.
+Initializing MMU software contexts...
+Calling init functions...
+--- calling fn 0x480b1800, stage 0 ---
+--- calling fn 0x480b1ce8, stage 0 ---
+I (9793) cpu_start: Pro cpu start user code
+I (9793) cpu_start: cpu freq: 360000000 Hz
+--- calling fn 0x480b16de, stage 0 ---
+I (9862) app_init: Application information:
+I (9862) app_init: Compile time:     Nov 10 2026 03:52:52
+I (9862) app_init: ELF file SHA256:  b1fd64569...
+I (9862) app_init: ESP-IDF:          v5.5.1
+--- calling fn 0x480b1810, stage 0 ---
+I (9931) efuse_init: Min chip rev:     v0.0
+I (9931) efuse_init: Max chip rev:     v1.99 
+I (9931) efuse_init: Chip rev:         v1.3
+--- calling fn 0x480b32a0, stage 0 ---
+I (10001) heap_init: Initializing. RAM available for dynamic allocation:
+I (10001) heap_init: At 4FF21120 len 00019EA0 (103 KiB): RAM
+I (10001) heap_init: At 4FF3AFC0 len 00004BE4 (18 KiB): RAM
+I (10001) heap_init: At 4FF611A0 len 0001EE60 (123 KiB): RAM
+I (10001) heap_init: At 501088A8 len 00007758 (29 KiB): RTCRAM
+I (10001) heap_init: At 3010037C len 00001C84 (7 KiB): TCM
+--- calling fn 0x480b4e00, stage 0 ---
+--- calling fn 0x480b412c, stage 0 ---
+--- calling fn 0x4825fc8e, stage 0 ---
+--- calling fn 0x480b1d7a, stage 0 ---
+--- calling fn 0x480b1d9e, stage 0 ---
+--- calling fn 0x482598ac, stage 0 ---
+--- calling fn 0x48259e40, stage 0 ---
+--- calling fn 0x480b8ae0, stage 0 ---
+--- calling fn 0x480b87a6, stage 0 ---
+--- calling fn 0x480b413a, stage 0 ---
+--- calling fn 0x480b1dae, stage 0 ---
+I (10765) spi_flash: detected chip: gd
+I (10765) spi_flash: flash io: qio
+--- calling fn 0x480b17fc, stage 0 ---
+Running global constructors...
+W (10834) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10835) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10836) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10837) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10838) eFuse: calibration efuse version does not match, set default version to 0
+W (10839) eFuse: calibration efuse version does not match, set default version to 0
+W (10839) eFuse: calibration efuse version does not match, set default version to 0
+W (10839) eFuse: calibration efuse version does not match, set default version to 0
+W (10839) eFuse: calibration efuse version does not match, set default version to 0
+W (10839) pcnt(legacy): legacy driver is deprecated, please migrate to `driver/pulse_cnt.h`
+--- calling fn 0x4821dd32, stage 1 ---
+--- calling fn 0x480b36e6, stage 1 ---
+--- calling fn 0x4825eb22, stage 1 ---
+--- calling fn 0x480b8afe, stage 1 ---
+I (11116) esp_core_dump_flash: Init core dump to flash
+E (11117) esp_core_dump_flash: No core dump partition found!
+E (11117) esp_core_dump_flash: No core dump partition found!
+--- calling fn 0x480b8530, stage 1 ---
+--- calling fn 0x480b1de2, stage 1 ---
+Manually adding PSRAM to heap...
+[P18] heap add rc=0 free=16250496 largest=15990784
+Jumping to esp_startup_start_app...
+I (11325) main_task: Started on CPU0
+I (11325) main_task: Calling app_main()
+I (11325) board: Initializing Waveshare ESP32-P4 WiFi6 Touch LCD 4.3...
+I (11325) backlight: LCD brightness set to 100%
+I (11325) board: Radio co-processor held in reset (GPIO54 low)
+W (11325) board: HEADLESS_VIRTUAL_FB: ST7701 init skipped (headless DEV-KIT)
+W (11325) board: HEADLESS_VIRTUAL_FB: GT911 init skipped (emulated touch)
+I (11325) LVGL: Starting LVGL task
+[HVFB] console ready: dump|tap|swipe|info|result
+I (11326) HVFB: headless virtual FB 800x480 (768000 bytes, PSRAM), touch indev ready
+I (11326) board: HEADLESS_VIRTUAL_FB active: display+touch virtualised
+I (11326) board: Board initialized (landscape=1).
+I (11327) display_manager: tiny_ttf glyph bitmaps + glyph-run masks routed to PSRAM
+I (11327) display_manager: rb-cache PSRAM routing (Approach A): enabled
+I (11327) display_manager: SD card VDD powered via on-chip LDO ch4 @3.3V
+I (11427) backlight: LCD brightness set to 100%
+W (11427) usb_phy: Using UTMI PHY instead of requested internal PHY
+[P18] uart_stdout_init: RX ISR skipped (hvfb owns stdin)
+[WARN  peers::usb_host] USB: the firmware runs the USB-OTG core in FIFO (slave) mode, which is not modelled (only buffer DMA is); the device stays unplugged
+I (11427) main_task: Returned from app_main()
+[boot-ms] main.py start: 72187
+[boot-ms] gc free/alloc pre-import: 15267024 1328
+[P23] === Phase 23-A Headless PSBT Signing Starting ===
+[P23] Ingested PSBT in 14 ms (txid: 2a6f31c59e8d351a6d4a4002ce3b1b515d771add6610b21a1d7717f197311ad1)
+[P23] Ingested Seed in 66 ms (fingerprint: 814d5ff8)
+[P23] Parsed PSBT in 27 ms (change: 96666 sats, fee: 10000 sats, inputs: 3)
+[P23] Signed PSBT in 50 ms (signatures added: 3)
+[P23] QR 0 ur:crypto-psbt/1-2/lpadaocfaobzcydpenwkpdhkadbdhkaobgjojkidjyzmadaesraoaeaeaeaxbebafddmvewtlustnsplwmimmnkiecfszsbdtbcpeccxkihlvevacwpkhechrouraeaeaeaeaezmzmzmzmkposrpstghqdjtrflpbwpyutjyhdtdbwyniaspiobsbbieckksaezesbfxbswtwyaeaeaeaeaezmzmzmzmjtztlejpssswaodrdkfndtgeftfelucplydkchdeoelthphtgywksrfmfpjpbeadaeaeaeaeaezmzmzmzmaoenwfaoaeaeaeaeaecmaebbbsptlnpyfecwylvypmvofpfhrnckdetonntpldttnykkadaeaeaeaeaecmaebbcwahhnahksihsgpazepftkenfetarehfimvdmedsaeaeaeaeaecpaoaochmsoewpeswsjscwgdfmgtvdlfmndwpfnngtbnahlosrluhkwkylchwznlemgdadfldyfyaocxbtcsbsdlqdmkpapfolecgrospswpampmvtesntjpdpesdwme
+[P23] QR 1 ur:crypto-psbt/2-2/lpaoaocfaobzcydpenwkpdhkadbdaemugyfrwpbkwlynrftnrowsaocxfnaanepsprgeaygwpafwrnflgymsuosekejpwtlysafpztjtcafhpdmeenbglbatadaecpaoaxghsrfduywknnlutetbpkhgndwzwerkrkiomuuoehsgjebdhpspsgfxcxdmnbcpkgfldyfyaocxatecbyjzwzdefnmncpluveryjewfaycafxrlhnvymwtodmsrclmyrtzsjlahkolpaocxdwesptvydrkpflonahynospfwkonfedkmkhlwnwmuyjyndtlcmathpnduehgaebtadaecpaoaxylonsghgwncywdlrldskwnaxhsetnbgatsihtbvakblstndtaozmcsdsvyjscnwzfldyfyaocxiybyrnaxglgmbwkighwzrnkbjzdiwltiindyrobggmcyhhdywtpkaacyrngdghndaocxglaybkeehtatcncnwdtdrdaoasiaiddeztsfgubgcxjsrklsbddrzmflidurknetadaeaeaeaeiyjepfro
+[P23] Exported 2 UR frame(s) in 83 ms
+[P23] SUCCESS: full stateless signing flow finished in 287 ms (free heap: 14990752 B)
+[INFO  cli::run] Exit-on string '[P23] SUCCESS' found in output
+[INFO  cli::run] eFuse state saved to '/tmp/opencode/emu_ci_p23/efuse_p4_rev1.3.bin'

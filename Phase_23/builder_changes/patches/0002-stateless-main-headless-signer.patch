@@ -2,7 +2,7 @@ diff --git a/ports/esp32/main.c b/ports/esp32/main.c
 index 42900d5ec..52745cb97 100644
 --- a/ports/esp32/main.c
 +++ b/ports/esp32/main.c
-@@ -198,27 +198,11 @@ soft_reset:
+@@ -198,27 +198,12 @@ soft_reset:
                  "    import gc\n"
                  "    gc.collect()\n"
                  "    print('[boot-ms] gc free/alloc pre-import:', gc.mem_free(), gc.mem_alloc())\n"
@@ -29,9 +29,10 @@ index 42900d5ec..52745cb97 100644
 -                "    gc.collect()\n"
 +                "    try:\n"
 +                "        import _headless_signer\n"
-+                "        _headless_signer.run()\n"
 +                "    except ImportError:\n"
 +                "        pass\n"
++                "    else:\n"
++                "        _headless_signer.run()\n"
                  "    from seedsigner.controller import Controller\n"
                  "    print('[boot-ms] controller import done:', time.ticks_ms())\n"
                  "    _c = Controller.get_instance()\n"

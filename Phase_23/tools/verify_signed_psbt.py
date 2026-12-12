@@ -5,10 +5,10 @@ SeedSigner never broadcasts: the deliverable is a *correctly signed PSBT*. This
 script checks exactly that, and nothing else:
 
   1. the unsigned transaction in the returned PSBT is byte-identical to the one
-     that was handed to the device (same txid, same outputs, same fee);
+     that was handed to the device (same txid, same inputs/outputs, same fee);
   2. every signature in the PSBT verifies against its own sighash and the pubkey
      it claims to be from;
-  3. the input can be finalized (i.e. the signature is complete, not partial).
+  3. each input carries a signature from the key the test vector expects.
 
 Input is whatever the harness emitted: the `[P23] QR <i> <payload>` lines from the
 UART log, or the `qr_frames.txt` file written to the card. UR (the app's only
@@ -120,7 +120,7 @@ def main():
     if first.lower().startswith("ur:"):
         raw = decode_ur(frames, args.seedsigner)
         print("decoded UR from %d frame(s)" % len(frames))
-        psbt = PSBT.parse(raw) if hasattr(PSBT, "parse") else PSBT(raw)
+        psbt = PSBT.parse(raw)
     else:
         print("decoded base64 PSBT (%d frame)" % len(frames))
         psbt = PSBT.from_base64(first)
@@ -133,6 +133,16 @@ def main():
         failures.append("unsigned txid %s != expected %s" % (txid, expected["unsigned_txid"]))
     else:
         print("ok  unsigned txid unchanged: %s" % txid)
+
+    # Txid commits to the non-witness transaction data, but the scenario file
+    # also carries the full serialized bytes. Check them when present so a
+    # witness-only change cannot slip through unnoticed.
+    if expected.get("unsigned_tx"):
+        actual_tx = psbt.tx.serialize().hex()
+        if actual_tx != expected["unsigned_tx"]:
+            failures.append("unsigned transaction bytes differ from expected")
+        else:
+            print("ok  unsigned transaction bytes unchanged")
 
     # If the device returned a trimmed PSBT (per SeedSigner/BIP-174 export spec),
     # the witness UTXOs were stripped to minimize QR payload size. Merge with the
@@ -148,7 +158,7 @@ def main():
     except Exception:
         fee = orig_psbt.fee()
 
-    exp_fee = expected.get("fee", expected.get("fee_sats"))
+    exp_fee = expected["fee"]
     if fee != exp_fee:
         failures.append("fee %d != expected %d" % (fee, exp_fee))
     else:
@@ -165,23 +175,36 @@ def main():
         except Exception:
             h = orig_psbt.sighash(inp_idx)
 
-        # Optional consistency check against ground truth from scenario JSON
+        expected_keys = []
         if "verify_inputs" in expected and inp_idx < len(expected["verify_inputs"]):
-            exp_h = expected["verify_inputs"][inp_idx].get("sighash")
+            exp_input = expected["verify_inputs"][inp_idx]
+            exp_h = exp_input.get("sighash")
             if exp_h and h.hex() != exp_h:
                 failures.append("input %d sighash %s != expected %s" % (inp_idx, h.hex(), exp_h))
+            expected_keys = [key["pubkey"].lower() for key in exp_input.get("keys", [])]
 
         for pub, sig in inp.partial_sigs.items():
             total_sigs += 1
+            pub_hex = pub.sec().hex()
             try:
                 sig_obj = Signature.parse(sig[:-1])
                 ok = pub.verify(sig_obj, h)
             except Exception as e:
                 ok = False
                 failures.append("input %d signature parse/verify failed: %s" % (inp_idx, e))
-            print("%s input %d signature from %s" % ("ok " if ok else "BAD", inp_idx, pub.sec().hex()))
+            print("%s input %d signature from %s" % ("ok " if ok else "BAD", inp_idx, pub_hex))
             if not ok:
-                failures.append("input %d signature does not verify for %s" % (inp_idx, pub.sec().hex()))
+                failures.append("input %d signature does not verify for %s" % (inp_idx, pub_hex))
+            if expected_keys and pub_hex not in expected_keys:
+                failures.append("input %d signature is from unexpected pubkey %s" % (inp_idx, pub_hex))
+
+        # A signature that merely verifies against its own pubkey proves nothing
+        # about the seed: require every key the scenario names to be present.
+        if expected_keys:
+            signed = {pub.sec().hex() for pub in inp.partial_sigs}
+            for pub_hex in expected_keys:
+                if pub_hex not in signed:
+                    failures.append("input %d missing signature from expected pubkey %s" % (inp_idx, pub_hex))
 
     if total_sigs == 0:
         failures.append("no signatures in the returned PSBT")

@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""Generate the Phase 23-A signing fixture (no network, no hardware).
+"""Validate the Phase 23-A fixture set and freeze the firmware copy.
 
-Produces, deterministically, from a throwaway BIP-39 test-vector seed:
+The PSBT/SeedQR pair is the official SeedSigner test vector
+(`testqrs.com/?tx=ss_native_segwit-change-3in`), transcribed once and committed.
+This tool does not invent a transaction. It checks that `psbt.txt`,
+`seedqr.txt`, and `expected.json` agree with each other, then regenerates
+`fixtures/_headless_fixtures.py` from the first two:
 
-  fixtures/psbt.txt                 single-frame base64 PSBT (SeedSigner PSBT__BASE64)
-  fixtures/seedqr.txt               numeric SeedQR (12 words x 4 decimal digits)
-  fixtures/_headless_fixtures.py    frozen fallback for the esp-emu build
-  fixtures/expected.json            values the host verifier asserts against
+    python3 Phase_23/tools/gen_fixture.py --check   # verify, write nothing
+    python3 Phase_23/tools/gen_fixture.py           # refresh the frozen module
 
-The seed is the public BIP-39 test vector ("abandon ... about"). The funding
-transaction exists on no chain, so the PSBT is structurally valid and signable but
-can never be broadcast. Never put real funds on anything generated here.
-
-embit is the same library the firmware signs with, taken from the builder's pinned
-submodule, so fixture and device agree bit-for-bit on addresses and sighashes.
+`embit` is the same library the firmware signs with, taken from the builder's
+pinned submodule, so the host checks agree bit-for-bit with the device.
 """
 
 import argparse
@@ -21,141 +19,155 @@ import json
 import os
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_FIXTURES = os.path.normpath(os.path.join(HERE, "..", "fixtures"))
 DEFAULT_EMBIT = os.path.expanduser(
     "~/Desktop/seedsigner-micropython-builder/deps/embit/src")
 
-MNEMONIC = (
-    "abandon abandon abandon abandon abandon abandon "
-    "abandon abandon abandon abandon abandon about"
-)
-# Synthetic previous output. 32 bytes of 0x11 repeated; never existed on any chain.
-FUNDING_TXID = "11" * 32
-FUNDING_VOUT = 0
-FUNDING_SATS = 100_000
-SEND_SATS = 60_000
-FEE_SATS = 1_000
+FROZEN_NAME = "_headless_fixtures.py"
 
-# A second throwaway key for the recipient, so the payment is not to ourselves.
-RECIPIENT_MNEMONIC = (
-    "legal winner thank year wave sausage worth useful legal "
-    "winner thank yellow"
-)
+
+def render_frozen(psbt_b64, seedqr):
+    return (
+        '"""Frozen fixtures for the Phase 23-A harness build (GENERATED).\n\n'
+        'Source: testqrs.com scenario ss_native_segwit-change-3in.\n'
+        'Regenerate with Phase_23/tools/gen_fixture.py -- do not edit by hand.\n'
+        '"""\n\n'
+        "FILES = {\n"
+        '    "psbt.txt": %r,\n'
+        '    "seedqr.txt": %r,\n'
+        "}\n"
+    ) % (psbt_b64, seedqr)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fixtures"))
+    ap.add_argument("--fixtures", default=DEFAULT_FIXTURES)
     ap.add_argument("--embit", default=DEFAULT_EMBIT)
+    ap.add_argument("--check", action="store_true",
+                    help="verify the committed frozen module instead of writing it")
     args = ap.parse_args()
 
-    sys.path.insert(0, args.embit)
-    from embit import bip32, bip39, networks, script
-    from embit.psbt import PSBT, DerivationPath
-    from embit.transaction import (
-        Transaction, TransactionInput, TransactionOutput)
+    fixtures = os.path.abspath(args.fixtures)
+    paths = {name: os.path.join(fixtures, name)
+             for name in ("psbt.txt", "seedqr.txt", "expected.json")}
+    for name, path in paths.items():
+        if not os.path.isfile(path):
+            raise SystemExit("missing fixture: %s" % path)
+
+    sys.path.insert(0, os.path.abspath(args.embit))
+    from embit import bip32, bip39, networks
+    from embit.psbt import PSBT
     from embit.wordlists.bip39 import WORDLIST
 
+    with open(paths["expected.json"]) as f:
+        expected = json.load(f)
+    psbt_b64 = open(paths["psbt.txt"]).read().strip()
+    seedqr = open(paths["seedqr.txt"]).read().strip()
+
+    failures = []
+
+    def check(label, condition, detail=""):
+        if condition:
+            print("ok  %s" % label)
+        else:
+            print("BAD %s%s" % (label, (": " + detail) if detail else ""))
+            failures.append(label)
+
+    expected_words = expected["mnemonic"].split()
+    check("SeedQR length", len(seedqr) == 4 * len(expected_words),
+          "%d digits for %d words" % (len(seedqr), len(expected_words)))
+    check("SeedQR is numeric", seedqr.isdigit())
+    if not seedqr.isdigit():
+        print("\nFAIL: SeedQR must contain only decimal digits")
+        return 1
+
+    words = []
+    for i in range(0, len(seedqr) - 3, 4):
+        index = int(seedqr[i:i + 4])
+        if index >= len(WORDLIST):
+            failures.append("SeedQR word %d index out of range: %d" % (i // 4, index))
+            words.append("?")
+        else:
+            words.append(WORDLIST[index])
+    mnemonic = " ".join(words)
+    check("SeedQR decodes to expected mnemonic", mnemonic == expected["mnemonic"])
+
+    root = bip32.HDKey.from_seed(bip39.mnemonic_to_seed(mnemonic))
+    check("master fingerprint", root.my_fingerprint.hex() == expected["master_fingerprint"],
+          root.my_fingerprint.hex())
+
+    psbt = PSBT.from_base64(psbt_b64)
+    check("unsigned txid", psbt.tx.txid().hex() == expected["unsigned_txid"],
+          psbt.tx.txid().hex())
+    check("unsigned transaction bytes", psbt.tx.serialize().hex() == expected["unsigned_tx"])
+    check("input count", len(psbt.inputs) == expected["num_inputs"],
+          str(len(psbt.inputs)))
+
+    try:
+        fee = psbt.fee()
+    except Exception as exc:  # missing UTXO data would be a fixture bug
+        failures.append("cannot compute fee: %s" % exc)
+        fee = -1
+    check("fee", fee == expected["fee"], "%d sats" % fee)
+
+    utxos = [inp.witness_utxo for inp in psbt.inputs]
+    check("all inputs carry witness UTXOs", all(utxo is not None for utxo in utxos))
+    if all(utxo is not None for utxo in utxos):
+        check("input amount", sum(utxo.value for utxo in utxos) == expected["input_amount"])
+
     net = networks.NETWORKS["main"]
+    outputs = [(out.value, out.script_pubkey.address(net)) for out in psbt.tx.vout]
+    recipient = [addr for value, addr in outputs if value == expected["recipient_amount"]]
+    change = [addr for value, addr in outputs if value == expected["change_amount"]]
+    check("recipient output", recipient == [expected["recipient_address"]], str(recipient))
+    check("change output", change == [expected["change_address"]], str(change))
 
-    seed = bip39.mnemonic_to_seed(MNEMONIC)
-    root = bip32.HDKey.from_seed(seed)
-    acct = root.derive("m/84h/0h/0h")
-    receive = acct.derive("m/0/0")
-    change = acct.derive("m/1/0")
+    verify_inputs = expected.get("verify_inputs", [])
+    check("verify_inputs covers every input", len(verify_inputs) == len(psbt.inputs))
+    for i, expected_input in enumerate(verify_inputs):
+        if i >= len(psbt.inputs):
+            break
+        check("input %d sighash" % i,
+              psbt.sighash(i).hex() == expected_input["sighash"],
+              psbt.sighash(i).hex())
+        derivations = {pub.sec().hex(): path
+                       for pub, path in psbt.inputs[i].bip32_derivations.items()}
+        for key in expected_input.get("keys", []):
+            pubkey = key["pubkey"].lower()
+            check("input %d pubkey %s" % (i, pubkey[:12]), pubkey in derivations)
+            if pubkey in derivations:
+                check("input %d fingerprint %s" % (i, key["fingerprint"]),
+                      derivations[pubkey].fingerprint.hex() == key["fingerprint"],
+                      derivations[pubkey].fingerprint.hex())
 
-    recipient_root = bip32.HDKey.from_seed(bip39.mnemonic_to_seed(RECIPIENT_MNEMONIC))
-    recipient = recipient_root.derive("m/84h/0h/0h/0/0")
+    expected_keys = sum(len(inp.get("keys", [])) for inp in verify_inputs)
+    if "expected_signatures" in expected:
+        check("expected signature count",
+              expected["expected_signatures"] == expected_keys,
+              "keys=%d signatures=%d" % (expected_keys, expected["expected_signatures"]))
 
-    our_spk = script.p2wpkh(receive.get_public_key())
-    change_spk = script.p2wpkh(change.get_public_key())
-    recipient_spk = script.p2wpkh(recipient.get_public_key())
+    if failures:
+        print("\nFAIL: fixture set is inconsistent (%d problem(s))" % len(failures))
+        return 1
 
-    tx = Transaction(
-        version=2,
-        vin=[TransactionInput(bytes.fromhex(FUNDING_TXID), FUNDING_VOUT)],
-        vout=[
-            TransactionOutput(SEND_SATS, recipient_spk),
-            TransactionOutput(FUNDING_SATS - SEND_SATS - FEE_SATS, change_spk),
-        ],
-        locktime=0,
-    )
+    frozen = render_frozen(psbt_b64, seedqr)
+    target = os.path.join(fixtures, FROZEN_NAME)
+    if args.check:
+        actual = open(target).read() if os.path.isfile(target) else ""
+        if actual != frozen:
+            print("BAD frozen module is stale: %s" % target)
+            print("    run: python3 %s" % os.path.abspath(__file__))
+            return 1
+        print("ok  frozen module is up to date: %s" % FROZEN_NAME)
+    else:
+        with open(target, "w") as f:
+            f.write(frozen)
+        print("wrote %s" % target)
 
-    psbt = PSBT(tx)
-    inp = psbt.inputs[0]
-    inp.witness_utxo = TransactionOutput(FUNDING_SATS, our_spk)
-    # BIP-32 derivation lets SeedSigner confirm the input belongs to this seed.
-    acct_path = [84 + 0x80000000, 0x80000000, 0x80000000]
-    inp.bip32_derivations[receive.get_public_key()] = DerivationPath(
-        root.my_fingerprint, acct_path + [0, 0])
-    psbt.outputs[1].bip32_derivations[change.get_public_key()] = DerivationPath(
-        root.my_fingerprint, acct_path + [1, 0])
-
-    psbt_b64 = psbt.to_base64()
-
-    # Numeric SeedQR: each word -> 4-digit decimal wordlist index.
-    words = MNEMONIC.split()
-    seedqr = "".join("%04d" % WORDLIST.index(w) for w in words)
-
-    expected = {
-        "mnemonic_test_vector": MNEMONIC,
-        "master_fingerprint": root.my_fingerprint.hex(),
-        "network": "main",
-        "script_type": "p2wpkh",
-        "derivation": "m/84h/0h/0h",
-        "unsigned_txid": tx.txid().hex(),
-        "funding_txid": FUNDING_TXID,
-        "funding_vout": FUNDING_VOUT,
-        "funding_sats": FUNDING_SATS,
-        "fee_sats": FEE_SATS,
-        "outputs": [
-            {"address": recipient_spk.address(net), "sats": SEND_SATS},
-            {"address": change_spk.address(net), "sats": FUNDING_SATS - SEND_SATS - FEE_SATS},
-        ],
-        "change_address": change_spk.address(net),
-        "change_derivation": "m/84h/0h/0h/1/0",
-        "signing_pubkey": receive.get_public_key().sec().hex(),
-        "seedqr_words": len(words),
-        "psbt_bytes": len(psbt.serialize()),
-    }
-
-    os.makedirs(args.out, exist_ok=True)
-
-    def write(name, text):
-        path = os.path.join(args.out, name)
-        with open(path, "w") as f:
-            f.write(text)
-        print("wrote %-28s %6d bytes" % (name, len(text)))
-
-    write("psbt.txt", psbt_b64 + "\n")
-    write("seedqr.txt", seedqr + "\n")
-    write("expected.json", json.dumps(expected, indent=2) + "\n")
-
-    frozen = '''"""Frozen fixtures for the Phase 23-A harness build (GENERATED).
-
-Copied into the frozen SeedSigner app only for the harness variant; a production
-bundle has no _headless_fixtures module at all. Regenerate with
-Phase_23/tools/gen_fixture.py -- do not edit by hand.
-"""
-
-FILES = {
-    "psbt.txt": %r,
-    "seedqr.txt": %r,
-}
-
-# Scan sessions in flow order: the PSBT is scanned first, then the seed QR to
-# sign it with (PSBTSelectSeedView -> "Scan a seed").
-SCAN_QUEUE = ["psbt.txt", "seedqr.txt"]
-
-# Filled in from a real run: see Phase_23/tools/parse_screen_log.py.
-SCREEN_SCRIPT = []
-''' % (psbt_b64, seedqr)
-    write("_headless_fixtures.py", frozen)
-
-    print("\nunsigned txid: %s" % expected["unsigned_txid"])
-    print("change:        %s" % expected["change_address"])
-    print("seedqr:        %d digits" % len(seedqr))
+    print("\nPASS: fixture set is consistent")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

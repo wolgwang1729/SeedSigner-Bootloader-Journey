@@ -15,11 +15,9 @@ otherwise look like a device failure).
 This is not evidence about the device. It is a gate on the tooling.
 """
 
-import base64
+import json
 import os
 import sys
-
-import json
 
 DEFAULT_EMBIT = os.path.expanduser(
     "~/Desktop/seedsigner-micropython-builder/deps/embit/src")
@@ -36,14 +34,24 @@ def main():
     sys.path.insert(0, DEFAULT_SEEDSIGNER)
 
     expected = json.load(open(os.path.join(FIXTURES, "expected.json")))
-    mnemonic = expected["mnemonic"]
     expected_sigs = expected.get("expected_signatures", 1)
 
     from embit import bip39
     from embit.bip32 import HDKey
     from embit.psbt import PSBT
+    from embit.wordlists.bip39 import WORDLIST
     from seedsigner.helpers.ur2.ur import UR
     from seedsigner.helpers.ur2.ur_encoder import UREncoder
+
+    # Decode the numeric SeedQR exactly as the firmware does instead of trusting
+    # the mnemonic field in expected.json.
+    seedqr = open(os.path.join(FIXTURES, "seedqr.txt")).read().strip()
+    mnemonic = " ".join(
+        WORDLIST[int(seedqr[i:i + 4])]
+        for i in range(0, len(seedqr), 4)
+    )
+    if mnemonic != expected["mnemonic"]:
+        raise SystemExit("SeedQR does not decode to the expected mnemonic")
 
     b64 = open(os.path.join(FIXTURES, "psbt.txt")).read().strip()
     psbt = PSBT.from_base64(b64)

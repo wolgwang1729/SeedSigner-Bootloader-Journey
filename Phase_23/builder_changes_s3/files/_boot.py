@@ -12,6 +12,7 @@ gc.collect()
 
 try:
     import _headless_signer
-    _headless_signer.run()
 except ImportError:
     pass
+else:
+    _headless_signer.run()

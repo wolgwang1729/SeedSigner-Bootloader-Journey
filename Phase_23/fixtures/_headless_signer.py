@@ -1,16 +1,17 @@
-"""Phase 23-A Headless PSBT Signer for ESP32-P4 Stateless SeedSigner.
+"""Phase 23-A Headless PSBT Signer for the stateless SeedSigner payloads.
 
-Runs on MicroPython (on physical silicon or in esp-emu) or CPython.
-Ingests the deterministic test vector PSBT and SeedQR from _headless_fixtures,
-executes the genuine SeedSigner signing pipeline, and emits UR frames to stdout:
+Runs on MicroPython (physical silicon or esp-emu) on both ESP32-P4 and ESP32-S3.
+Ingests the committed test-vector PSBT and SeedQR from the frozen
+``_headless_fixtures`` module, executes the genuine SeedSigner signing pipeline,
+and emits UR frames to stdout:
 
     [P23] QR <i> <ur:crypto-psbt/...>
 
-These lines are monitored and verified by Phase_23/tools/verify_signed_psbt.py.
+These lines are verified by Phase_23/tools/verify_signed_psbt.py. This is the
+only copy of the runner: both builder overlays stage it from here.
 """
 
 import gc
-import sys
 import time
 
 try:
@@ -35,17 +36,8 @@ def run():
     from seedsigner.helpers.ur2.ur_encoder import UREncoder
     from urtypes.crypto import PSBT as UR_PSBT
 
-    # 2. Ingest Fixtures
-    try:
-        from _headless_fixtures import FILES
-    except ImportError:
-        # Fallback if fixtures are placed in current directory
-        import os
-        fixtures_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fixtures")
-        FILES = {
-            "psbt.txt": open(os.path.join(fixtures_dir, "psbt.txt")).read().strip(),
-            "seedqr.txt": open(os.path.join(fixtures_dir, "seedqr.txt")).read().strip(),
-        }
+    # 2. Ingest Fixtures (frozen into the firmware by both builder overlays)
+    from _headless_fixtures import FILES
 
     psbt_raw = FILES["psbt.txt"]
     seedqr_raw = FILES["seedqr.txt"]
