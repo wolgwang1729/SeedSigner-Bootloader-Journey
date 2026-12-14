@@ -71,7 +71,7 @@ To resolve this conflict, this project implements a two-layer hybrid architectur
 
 ## Repository Structure & Engineering Phases
 
-The complete R&D progression is thoroughly documented and divided into 24 chronological phases:
+The project’s R&D is documented in 25 chronological phases:
 
 * **[`LiteratureReview.md`](./LiteratureReview.md):** Deep architectural analysis of the Specter-DIY bootloader, ESP-IDF internals, and Kern design.
 
@@ -124,6 +124,8 @@ The complete R&D progression is thoroughly documented and divided into 24 chrono
   Executing genuine SeedSigner Bitcoin PSBT transaction signing statelessly from PSRAM through the complete Secure Boot V2 chain: seed ingestion, BIP-39 mnemonic parsing, key derivation, and multi-input PSBT signing with UR export. Proven end-to-end on physical ESP32-P4 rev 1.3 silicon, ESP32-P4 `esp-emu`, and ESP32-S3 `esp-emu`.
 * **[Phase 24: Security Campaign — Adversarial Bundle Matrix](./Phase_24/Phase_24_Security_Campaign.md)**  
   Hardware-free adversarial replay of the SD-bundle attack surface through the real emulated SD path on ESP32-S3 and ESP32-P4 (esp-emu): a 58-case tamper matrix covering storage limits and card shapes, header/attribute/name validation, platform/downgrade policy, signature structure and crypto, the post-verification ESP-image parser, and the anti-phishing digest — 58/58 fail-closed on both targets, plus one sub-header OOB read found and fixed (HN-1).
+* **[Phase 25: Constrained Text Firmware Through the Stateless Loader (ESP32-P4)](./Phase_25/Phase_25_ESP32P4_Constrained_Stateless_Boot.md)**\
+  SeedSigner booted through the stateless loader in `esp-emu` and on a headless ESP32-P4 devkit. Using the serial interface, the operator selected a SeedQR and PSBT from microSD, reviewed the transaction, approved signing, and saved the signed PSBT back to the card. The host verified all three signatures.
 
 ---
 

@@ -1,0 +1,480 @@
+
+>>> import mpy_launcher; mpy_launcher.main()
+constrained_text_screens: init() called by SeedSigner View layer.
+constrained_text_screens: 25x16 display initialized.
+constrained_text_screens: serial keys: w/a/s/d move, Enter select, q back.
+constrained_text_screens: monkey-patched lvgl_screen_runner optical flows.
+Set LANGUAGE locale to en
+Set LANGUAGE locale to en
+[SS] screen: opening_splash_screen
++-------------------------+
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|        SEEDSIGNER       |
+|         fd9ba8f         |
+|                         |
+|    With support from:   |
+| Human Rights Foundation |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: main_menu_screen
++-------------------------+
+|Home                     |
+|>▦ Scan                  |
+| ⚿ Seeds                 |
+| ⚒ Tools                 |
+| ⚙ Settings              |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: button_list_screen
++-------------------------+
+|[<] Load from SD Card    |
+|     [ fb_info.txt ]     |
+|         seed.txt        |
+|      signed_tx.psbt     |
+|         tx.psbt         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: button_list_screen
++-------------------------+
+|[<] Load from SD Card    |
+|       fb_info.txt       |
+|       [ seed.txt ]      |
+|      signed_tx.psbt     |
+|         tx.psbt         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: button_list_screen
++-------------------------+
+|[<] Load from SD Card    |
+|       fb_info.txt       |
+|         seed.txt        |
+|    [ signed_tx.psbt ]   |
+|         tx.psbt         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: button_list_screen
++-------------------------+
+|[<] Load from SD Card    |
+|       fb_info.txt       |
+|         seed.txt        |
+|      signed_tx.psbt     |
+|       [ tx.psbt ]       |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: loading_spinner_screen
++-------------------------+
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|     Parsing PSBT...     |
+|            |            |
+|            |            |
+|            |            |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: button_list_screen
++-------------------------+
+|[<] Select Signer        |
+|[ ▦ Scan a seed ]        |
+|  ⌨ Enter 12-word seed   |
+|  ⌨ Enter 24-word seed   |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: button_list_screen
++-------------------------+
+|[<] Load SeedQR          |
+|     [ fb_info.txt ]     |
+|         seed.txt        |
+|      signed_tx.psbt     |
+|         tx.psbt         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: button_list_screen
++-------------------------+
+|[<] Load SeedQR          |
+|       fb_info.txt       |
+|       [ seed.txt ]      |
+|      signed_tx.psbt     |
+|         tx.psbt         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: seed_finalize_screen
++-------------------------+
+|Finalize Seed            |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|      @ fingerprint      |
+|         814d5ff8        |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|         [ Done ]        |
+|    BIP-39 Passphrase    |
++-------------------------+
+[19A[J[SS] screen: loading_spinner_screen
++-------------------------+
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|     Parsing PSBT...     |
+|            |            |
+|            |            |
+|            |            |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: psbt_overview_screen
++-------------------------+
+|Review Transaction       |
+|                         |
+|                         |
+|                         |
+|                         |
+|       193,334 sats      |
+|                         |
+|input 1-\     /-recipient|
+|input 2-+-----+-change   |
+|input 3-/     \-fee      |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|    [ Review details ]   |
++-------------------------+
+[19A[J[SS] screen: psbt_overview_screen
++-------------------------+
+|Review Transaction       |
+|                         |
+|                         |
+|                         |
+|                         |
+|       193,334 sats      |
+|                         |
+|input 1-\     /-recipient|
+|input 2-+>>>>>+-change   |
+|input 3-/     \-fee      |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|    [ Review details ]   |
++-------------------------+
+[19A[J[SS] screen: psbt_overview_screen
++-------------------------+
+|Review Transaction       |
+|                         |
+|                         |
+|                         |
+|                         |
+|       193,334 sats      |
+|                         |
+|input 1-\     /-recipient|
+|input 2-+-----+-change   |
+|input 3-/     \-fee      |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|    [ Review details ]   |
++-------------------------+
+[19A[J[SS] screen: psbt_overview_screen
++-------------------------+
+|Review Transaction       |
+|                         |
+|                         |
+|                         |
+|                         |
+|       193,334 sats      |
+|                         |
+|input 1-\     /-recipient|
+|input 2-+>>>>>+-change   |
+|input 3-/     \-fee      |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|    [ Review details ]   |
++-------------------------+
+[19A[J[SS] screen: psbt_math_screen
++-------------------------+
+|Transaction Math         |
+|                         |
+|                         |
+|                         |
+|                         |
+|inputs            300,000|
+|recipient        -193,334|
+|fee               -10,000|
+|-------------------------|
+|sats change        96,666|
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|  [ Review recipients ]  |
++-------------------------+
+[19A[J[SS] screen: psbt_address_details_screen
++-------------------------+
+|Will Send                |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|   Amount: 193,334 sats  |
+| bc1q p75c d269 r0m7 rt0z|
+| gylm u83g e60d 3zw3 erg4|
+|            vc           |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|         [ Next ]        |
++-------------------------+
+[19A[J[SS] screen: loading_spinner_screen
++-------------------------+
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|   Verifying Change...   |
+|            |            |
+|            |            |
+|            |            |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: psbt_change_details_screen
++-------------------------+
+|Your Change              |
+|                         |
+|                         |
+|                         |
+|                         |
+|   [change address #0]   |
+|       96,666 sats       |
+| bc1q rvzk qptc vh9t rl4s|
+| eumy tkd4 2e4w 0yfx ya94|
+|            8s           |
+|   ✓ Address verified!   |
+|                         |
+|                         |
+|                         |
+|                         |
+|         [ Next ]        |
++-------------------------+
+[19A[J[SS] screen: large_icon_status_screen
++-------------------------+
+|[<] Sign Transaction     |
+|                         |
+|                         |
+|                         |
+|           //            |
+|          //             |
+|         //              |
+|        //_              |
+|        `-'              |
+|                         |
+|  Click to approve this  |
+|       transaction       |
+|                         |
+|                         |
+|                         |
+| [ Approve transaction ] |
++-------------------------+
+[19A[J[SS] screen: loading_spinner_screen
++-------------------------+
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|        Signing...       |
+|            |            |
+|            |            |
+|            |            |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+[19A[J[SS] screen: large_icon_status_screen
++-------------------------+
+|Success                  |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+| Signed PSBT saved to SD |
+|          Card!          |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|          [ OK ]         |
+[19A[J[SS] screen: clear_screen
++-------------------------+
+|       Unsupported       |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
+|                         |
++-------------------------+
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "mpy_launcher.py", line 31, in main
+  File "seedsigner/controller.py", line 361, in start
+  File "seedsigner/views/view.py", line 428, in run
+  File "seedsigner/views/view.py", line 423, in _run_view
+  File "seedsigner/views/psbt_views.py", line 657, in run
+  File "seedsigner/views/view.py", line 373, in run_qr_display_screen
+  File "src/constrained_text_screens.py", line 494, in _intercept_run_qr_display_screen
+  File "src/renderers/serial_renderer.py", line 65, in render
+KeyboardInterrupt: 
+>>> 
+>>> 
+>>> from src.hardware.microsd_mpy import MicroSDManagerMPY;import binascii;print(binascii.b2a_base64(MicroSDManagerMPY.read_file('signed_tx.psbt')).decode())
+cHNidP8BAMMCAAAAAxAOSC7k8IvHnK7rao59NT36C9YiNSB9XeTmG6pfF7jfAAAAAAD/////dae2x1SzbryFE6vddFjSE/ZjyGcPFGQeeAD+y0MP8O4AAAAAAP////9u/IpyxMYCKiQ8KUo6RYsigSQXKKKHW1pR9MM+QXIQAQAAAAAA/////wI28wIAAAAAABYAFA+phqtFG/fhreJBP74eKM6e2InRmnkBAAAAAAAWABQbBWAFeGXKsf6wzzZF2bVWaueRJgAAAAAAIgICF5ei7DnvcRtQPk3ngo4ssJ5NDAWIw4tZ9PcX8pk3UAFHMEQCIA0YDy+zmLGwpjVLp6zsBq3gOZ1yAJNRO+wK6fa82rjvAiA8BJ+sskoIT7FCvkdRl9zBfHLwgcJB/G4dP6iRNhJ/BwEAIgIDVMNI2/Sei9PWqleb8u27u2eT3DHKawtbyMpDIC6gIntHMEQCIAc1EWzyKDyOIovkvWvzCB1Dt2DhlM4uwyGPwPpvBXaFAiAsOanhKnVHpQX2p7D0pUUkmF3x69t0m9UWB1ub3lcADQEAIgID96XKV/Ea6oSJxfEDYTigSddl1uZ+g9opAv8YJuFxI/JHMEQCIGYRvgNOUhN9VPK+fmwn6dBpMLgSUhpcMPCqBBq+UFSbAiBOCAo0WgcjI+rSugIJY2Io/MxTEiBxu4MLKv9HYt96OAEAAAA=
+
+>>> 
